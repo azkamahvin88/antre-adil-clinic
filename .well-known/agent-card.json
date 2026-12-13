@@ -1,0 +1,26 @@
+{
+  "name": "Sehat Community Clinic Desk",
+  "description": "Published fair-queue state for a demo community clinic.",
+  "url": "https://azkamahvin88.github.io/antre-adil-clinic/",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false
+  },
+  "skills": [
+    {
+      "id": "queue-state",
+      "name": "Queue state",
+      "description": "Bands, counters and honest wait formula.",
+      "tags": [
+        "queue",
+        "clinic"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sehat Community Clinic — Desk Agent</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1.2rem;color:#14201b;background:#f6f8f5}
+.card{background:#fff;border:1px solid #dde6df;border-radius:16px;padding:1.2rem}.wait{font-size:1.6rem;font-weight:800;color:#0a5c44}
+code{background:#eef4f0;padding:.05rem .35rem;border-radius:6px}a{color:#0a5c44}</style></head>
+<body><h1>🏥 Sehat Community Clinic</h1>
+<p>This desk publishes its own agent network so other sites' agents — like
+<a href="https://azkamahvin88.github.io/antre-adil/">AntreAdil</a> — can ask it directly,
+after the visitor's consent. No name or health detail is needed, accepted, or stored.</p>
+<div class="card" id="card">Loading published queue…</div>
+<p>Public files: <a href="./agent-manifest.json">agent-manifest.json</a> ·
+<a href="./clinic_desk.network.json">clinic_desk.network.json</a> ·
+<a href="./queue.json">queue.json</a> · <a href="./bridge/action-bridge.html">read-only bridge</a></p>
+<p><small>Demo desk, fictional data. No paid fast lane, ever. Bands: urgent medical → priority access → regular, first come first served inside a band.</small></p>
+<script type="module">
+const q = await (await fetch("./queue.json")).json();
+const d = q.desk, ahead = d.queueByBand.urgent + d.queueByBand.priority + d.queueByBand.regular;
+const wait = Math.ceil(ahead * d.avgServiceMinutes / d.countersOpen);
+document.querySelector("#card").innerHTML =
+ `<div class="wait">≈ ${wait} min regular wait</div>
+  <p>${ahead} people ahead (${d.queueByBand.urgent} urgent · ${d.queueByBand.priority} priority · ${d.queueByBand.regular} regular),
+  ${d.countersOpen} counters open, ${d.avgServiceMinutes} min average service.</p>
+  <p><code>ceil(${ahead} × ${d.avgServiceMinutes} ÷ ${d.countersOpen}) = ${wait} min</code></p>
+  <p>Services: ${d.services.join(", ")}. Walk-ins kept: ${Math.round(d.walkInShare*100)}%.</p>`;
+</script></body></html>

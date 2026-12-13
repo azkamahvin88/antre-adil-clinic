@@ -1,0 +1,12 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "clinic_desk",
+  "front_man": "clinic_front",
+  "available": false,
+  "reason": "Static bundle; use the read-only action bridge.",
+  "bridge": "./bridge/action-bridge.html",
+  "sharedReadActions": [
+    "get_queue_state",
+    "estimate_wait"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "snapshotNote": "Fictional demo snapshot published by the clinic desk itself.",
+  "desk": {
+    "id": "sehat-clinic",
+    "name": "Sehat Community Clinic",
+    "kind": "Clinic",
+    "services": [
+      "general-check",
+      "vaccination",
+      "maternal-care"
+    ],
+    "countersOpen": 3,
+    "avgServiceMinutes": 6,
+    "queueByBand": {
+      "urgent": 1,
+      "priority": 4,
+      "regular": 9
+    },
+    "walkInShare": 0.5,
+    "paidFastLane": false,
+    "address": "Demo address \u2014 Jl. Contoh No. 1"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Sehat Clinic action bridge</title>
+<p>Read-only bridge for peer agent sites.</p>
+<script type="module">
+import { sharedActions, runShared } from "./bridge-actions.js";
+addEventListener("message", async (e) => {
+  const m = e.data || {};
+  if (m.type === "antre-adil:list") { e.source?.postMessage({type:"antre-adil:actions",id:m.id,actions:sharedActions}, e.origin); return; }
+  if (m.type !== "antre-adil:call") return;
+  const spec = sharedActions[m.action];
+  const allowed = spec && (spec.callerOrigins.includes("*") || spec.callerOrigins.includes(e.origin));
+  const result = allowed ? await runShared(m.action, m.args || {}) : { error: "action not shared with this origin" };
+  e.source?.postMessage({type:"antre-adil:result",id:m.id,ok:!result.error,result}, e.origin);
+});
+parent.postMessage({type:"antre-adil:ready"}, "*");
+</script>

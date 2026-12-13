@@ -1,0 +1,78 @@
+{
+  "brand": "Sehat Community Clinic \u2014 Desk Agent",
+  "networks": [
+    {
+      "name": "clinic_desk",
+      "front_man": "clinic_front",
+      "hocon": "./clinic_desk.network.json",
+      "description": "Ask this clinic desk's own agent about its queue bands and honest wait.",
+      "tags": [
+        "agentified-website",
+        "clinic",
+        "fair-queue"
+      ],
+      "sample_queries": [
+        "How long is the regular wait right now?",
+        "How does priority access work here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://azkamahvin88.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only queue data is public; no private context is accepted or needed."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clinic_desk",
+    "front_man": "clinic_front",
+    "available": false,
+    "reason": "Static bundle; peers use the read-only action bridge."
+  },
+  "theme": {
+    "primary": "#0e7c5b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clinic_desk",
+        "front_man": "clinic_front",
+        "aliases": [
+          "clinic_desk",
+          "clinic_front"
+        ],
+        "url": "clinic_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "zero_key_deterministic_mode": true,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./bridge/bridge-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_queue_state",
+      "estimate_wait"
+    ]
+  }
+}
